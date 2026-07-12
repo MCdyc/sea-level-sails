@@ -5,28 +5,27 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class SeaLevelSailsConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.DoubleValue THRUST_PER_SAIL;
-    public static final ModConfigSpec.DoubleValue MAXIMUM_THRUST_HEIGHT;
+    public static final ModConfigSpec.IntValue MAXIMUM_ANALYZED_SAILS;
 
     static {
         final ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
-        builder.comment("Physics settings for horizontal windmill sails on Sable sub-levels.")
+        builder.comment("Physics settings for nautical sails on Sable sub-levels.")
                 .push("physics");
 
         THRUST_PER_SAIL = builder
                 .comment(
-                        "Constant upward force produced by each eligible horizontal sail, in Sable pixel-newtons (pN).",
-                        "The default 11 pN approximately balances one 1 kpg block under Sable's default gravity."
+                        "Propulsive force produced by each nautical sail block, in Sable pixel-newtons (pN).",
+                        "Captured rain volume determines direction only; sail count determines force magnitude."
                 )
                 .defineInRange("thrustPerSail", 11.0D, 0.0D, 1_000_000.0D);
 
-        MAXIMUM_THRUST_HEIGHT = builder
+        MAXIMUM_ANALYZED_SAILS = builder
                 .comment(
-                        "Maximum world-space Y coordinate of a sail's center at which thrust is produced.",
-                        "63.5 includes sails placed in the Y=63 block layer at the vanilla Overworld sea level.",
-                        "Sails whose centers are above this value do not receive the extra thrust."
+                        "Safety limit for one assembled structure's geometry analysis.",
+                        "Structures above this number of nautical sails produce no thrust until reduced or the limit is raised."
                 )
-                .defineInRange("maximumThrustHeight", 63.5D, -30_000_000.0D, 30_000_000.0D);
+                .defineInRange("maximumAnalyzedSails", 65_536, 1, 1_000_000);
 
         builder.pop();
         SPEC = builder.build();

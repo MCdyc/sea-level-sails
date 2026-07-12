@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "create:white_sail" },
+    { "item": "minecraft:redstone" }
+  ],
+  "result": {
+    "id": "sea_level_sails:nautical_sail",
+    "count": 1
+  }
+}
