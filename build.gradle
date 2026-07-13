@@ -139,12 +139,12 @@ tasks.named("compileJava", JavaCompile) {
     dependsOn(extractSableCompileLibraries)
 }
 
-def verifyThrustMath = tasks.register("verifyThrustMath", JavaExec) {
+def verifySailGeometry = tasks.register("verifySailGeometry", JavaExec) {
     group = "verification"
-    description = "Runs the dependency-free thrust formula checks."
+    description = "Runs the dependency-free nautical-sail geometry checks."
     dependsOn(tasks.named("testClasses"))
     classpath = files(sourceSets.main.output, sourceSets.test.output)
-    mainClass = "dev.star.sealevelsails.physics.ThrustMathVerification"
+    mainClass = "dev.star.sealevelsails.physics.SailGeometryVerification"
     enableAssertions = true
 }
 
@@ -155,7 +155,7 @@ tasks.named("test", Test) {
 }
 
 tasks.named("check") {
-    dependsOn(verifyThrustMath)
+    dependsOn(verifySailGeometry)
 }
 
 jar {
